@@ -38,6 +38,29 @@ int main(){
             printf(COLOR_YELLOW "Thanks for playing! Exiting program...\n" COLOR_RESET);
             return 0;
         }
+        if(sscanf(s, "%d %d", &x, &y) != 2){
+            printf(COLOR_RED"Invalid Input: enter in correct format! try again:\n" COLOR_RESET);
+            continue;
+        }
+
+        if(x<1 || x>24 || y<1 || y>24){
+            printf(COLOR_RED "Invalid Input: coordinates not on board! try again: \n" COLOR_RESET);
+            continue;
+        }
+
+        if(x==1 && (y==1 || y==24) || x==24 && (y==1 || y==24)){
+            printf(COLOR_RED "Invalid Input: cannot place peg on corners! try again: \n" COLOR_RESET);
+            continue;
+        }
+
+        if(turn%2==1 && (y==1 || y==24) || turn%2==0 && (x==1 || x==24)){
+            printf(COLOR_RED "Invalid Input: cannot place peg on opponent's border! try again: \n" COLOR_RESET);
+            continue;
+        }
+        if(gameboard[x][y] != 0){
+            printf(COLOR_RED "Invalid Input: peg is occupied! try again: \n" COLOR_RESET);
+            continue;
+        }
         
 
         if(turn%2==1)
